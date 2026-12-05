@@ -1,0 +1,21 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write # RubyGems Trusted Publishing (OIDC), no API key stored
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Tag matches gem version
+        run: test "${GITHUB_REF_NAME#v}" = "$(ruby -r ./lib/superslice/version -e 'print Superslice::VERSION')"
+      - run: bundle exec rake test
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
+      - run: gem build superslice.gemspec && gem push superslice-*.gem
