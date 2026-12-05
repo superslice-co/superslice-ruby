@@ -18,4 +18,6 @@ jobs:
         run: test "${GITHUB_REF_NAME#v}" = "$(ruby -r ./lib/superslice/version -e 'print Superslice::VERSION')"
       - run: bundle exec rake test
       - uses: rubygems/configure-rubygems-credentials@v2.2.0
+        with:
+          owner: "257438" # superslice-co account; only needed for the first push of a new gem
       - run: gem build superslice.gemspec && gem push superslice-*.gem
