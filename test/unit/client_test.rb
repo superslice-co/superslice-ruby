@@ -68,17 +68,22 @@ class ClientBasicsTest < ClientTest
   end
 
   def test_methods_and_paths
-    6.times { @server.reply(200, {}) }
+    8.times { @server.reply(200, {}) }
     @client.models.delete("mdl_1")
     @client.pricing.set({ enabled: true })
     @client.pricing.delete
     @client.presets.update("pst_1", name: "n")
     @client.slicers.update("bambu-studio", mode: "latest")
     @client.slicers.list
+    @client.slicers.update("bambu-studio", mode: "pick", versions: [{ app_version: "02.09.01.70", presets: "latest" }])
+    @client.engines.list(status: "all")
     got = @server.requests.map { |r| "#{r[:method]} #{r[:path]}" }
     assert_equal ["DELETE /v1/models/mdl_1", "PUT /v1/pricing", "DELETE /v1/pricing", "PATCH /v1/presets/pst_1",
-                  "PUT /v1/slicers/bambu-studio", "GET /v1/slicers"], got
+                  "PUT /v1/slicers/bambu-studio", "GET /v1/slicers", "PUT /v1/slicers/bambu-studio",
+                  "GET /v1/engines?status=all"], got
     assert_equal({ "mode" => "latest" }, JSON.parse(@server.requests[4][:body]))
+    assert_equal({ "mode" => "pick", "versions" => [{ "app_version" => "02.09.01.70", "presets" => "latest" }] },
+                 JSON.parse(@server.requests[6][:body]))
   end
 
   def test_empty_204_returns_nil

@@ -96,8 +96,13 @@ client.pricing.set({ enabled: true, currency: "USD", minimum: "2.00", lines: [] 
 client.pricing.delete
 
 client.slicers.list
-client.slicers.update("bambu-studio", mode: "pick", engine_releases: ["bambu-studio@02.09.02.62+02.09.00.89"])
+client.slicers.update("bambu-studio", mode: "pick", versions: [
+  { app_version: "02.09.01.70", presets: "latest" },     # follow new presets
+  { app_version: "02.08.00.67", presets: "02.08.00.60" } # stay on these presets
+])
 ```
+
+`client.engines.list(status: "all")` also returns retired releases, with their dates and the vendor's change notes. A slice's `engine_release` also accepts a bare app version such as `"02.09.02.62"`.
 
 ## Idempotency
 

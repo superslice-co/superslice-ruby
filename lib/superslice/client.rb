@@ -205,7 +205,8 @@ module Superslice
   end
 
   class Engines < Resource
-    def list = @client.request(:get, "/v1/engines")
+    # list(status: "all") also returns retired releases
+    def list(status: nil) = @client.request(:get, "/v1/engines", query: { status: status })
 
     def printers(release) = @client.request(:get, "/v1/engines/#{enc(release)}/printers")
 
@@ -251,10 +252,10 @@ module Superslice
   class Slicers < Resource
     def list = @client.request(:get, "/v1/slicers")
 
-    # update("bambu-studio", mode: "pick", engine_releases: ["..."])
-    def update(slicer, mode:, engine_releases: nil)
+    # update("bambu-studio", mode: "pick", versions: [{ app_version: "02.09.01.70", presets: "latest" }])
+    def update(slicer, mode:, versions: nil)
       body = { mode: mode }
-      body[:engine_releases] = engine_releases if engine_releases
+      body[:versions] = versions if versions
       @client.request(:put, "/v1/slicers/#{enc(slicer)}", json: body)
     end
   end
