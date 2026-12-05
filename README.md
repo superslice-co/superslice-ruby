@@ -21,13 +21,11 @@ Superslice is a slicing API for 3D print quotes: send a model and get print time
 
 ## Install
 
-The gem is not yet published to RubyGems. Until it is, install from GitHub. In your Gemfile:
-
-```ruby
-gem "superslice", git: "https://github.com/superslice-co/superslice-ruby.git"
+```sh
+gem install superslice
 ```
 
-Once published: `gem install superslice`. Needs Ruby 3.0 or newer. No runtime dependencies.
+Or in your Gemfile: `gem "superslice"`. Needs Ruby 3.0 or newer. No runtime dependencies.
 
 ## Quickstart
 
