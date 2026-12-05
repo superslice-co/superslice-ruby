@@ -102,7 +102,7 @@ class ErrorMappingTest < ClientTest
     400 => Superslice::InvalidRequestError, 413 => Superslice::InvalidRequestError,
     401 => Superslice::AuthenticationError, 402 => Superslice::PlanLimitError,
     403 => Superslice::PermissionError, 404 => Superslice::NotFoundError,
-    409 => Superslice::ConflictError
+    409 => Superslice::ConflictError, 410 => Superslice::RetiredError
   }.each do |status, klass|
     define_method("test_#{status}_maps_to_#{klass.name.split('::').last}") do
       @server.reply(status, { type: "t", title: "bad thing", status: status, code: "some_code",

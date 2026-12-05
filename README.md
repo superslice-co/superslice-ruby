@@ -123,6 +123,7 @@ Every error is a `Superslice::SupersliceError` with `status`, `code`, `title`, `
 | `PermissionError` | 403 |
 | `NotFoundError` | 404 |
 | `ConflictError` | 409 |
+| `RetiredError` | 410: the slicer version named, or every version the organisation picked, has retired |
 | `InvalidRequestError` | 400, 413 |
 | `RateLimitError` | 429 |
 | `ServerError` | 5xx |
