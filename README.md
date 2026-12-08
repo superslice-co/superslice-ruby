@@ -97,12 +97,12 @@ client.pricing.delete
 
 client.slicers.list
 client.slicers.update("bambu-studio", mode: "pick", versions: [
-  { app_version: "02.09.01.70", presets: "latest" },     # follow new presets
-  { app_version: "02.08.00.67", presets: "02.08.00.60" } # stay on these presets
+  { app_version: "02.09.01.70", presets: "latest" },     # follow new preset versions
+  { app_version: "02.08.00.67", presets: "02.08.00.60" } # stay on this preset version
 ])
 ```
 
-`client.engines.list(status: "all")` also returns retired releases, with their dates and the vendor's change notes. A slice's `engine_release` also accepts a bare app version such as `"02.09.02.62"`.
+`client.engines.list(status: "all")` also returns retired releases, with their dates and the vendor's change notes. A slice's `engine_release` also accepts a bare slicer version such as `"02.09.02.62"`.
 
 ## Idempotency
 
@@ -128,7 +128,7 @@ Every error is a `Superslice::SupersliceError` with `status`, `code`, `title`, `
 | `RateLimitError` | 429 |
 | `ServerError` | 5xx |
 | `ConnectionError`, `TimeoutError` | transport problems, or `slices.wait` running out of time |
-| `SignatureError` | webhook verification failed |
+| `SignatureError` | callback verification failed |
 
 ```ruby
 begin
@@ -146,7 +146,9 @@ A slice that fails after it was accepted is not an exception. `slices.wait` retu
 
 On 429 the client waits `Retry-After` seconds (1 second if absent). On 5xx and network errors it waits 0.5, 1 and 2 seconds. GET, PUT, PATCH and DELETE retry freely. `POST /v1/slices` retries only when you pass `idempotency_key`, because a retry without one could slice twice. The default is 2 retries; set `max_retries:` to change it.
 
-## Webhooks
+## Callbacks
+
+The library calls them webhooks, so the code is in `Superslice::Webhooks`.
 
 Verify the `Superslice-Signature` header against the raw request body, before parsing. `verify` returns the parsed event or raises `Superslice::SignatureError`.
 
@@ -154,7 +156,7 @@ Verify the `Superslice-Signature` header against the raw request body, before pa
 # Rack or Sinatra style
 post "/superslice" do
   raw = request.body.read
-  event = Superslice::Webhooks.verify(ENV["SUPERSLICE_WEBHOOK_SECRET"],
+  event = Superslice::Webhooks.verify(ENV["SUPERSLICE_SIGNING_SECRET"],
                                       request.env["HTTP_SUPERSLICE_SIGNATURE"], raw)
   if event[:event] == "slice.completed"
     puts event[:data][:result][:print_time_s]
