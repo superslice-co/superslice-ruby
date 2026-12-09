@@ -6,7 +6,7 @@ Gem::Specification.new do |s|
   s.authors = ["Superslice"]
   s.email = ["hello@superslice.co"]
   s.summary = "Official Ruby library for the Superslice API"
-  s.description = "Slice 3D models on the real Bambu Studio, Creality Print, ElegooSlicer and PrusaSlicer engines and get print time, filament use and a price back."
+  s.description = "Slice 3D models on the real Bambu Studio, Creality Print, ElegooSlicer, OrcaSlicer and PrusaSlicer engines and get print time, filament use and a price back."
   s.homepage = "https://docs.superslice.co"
   s.license = "MIT"
   s.required_ruby_version = ">= 3.0"
